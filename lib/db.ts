@@ -103,7 +103,7 @@ function initDatabase(database: any) {
 }
 
 // Get database instance (singleton pattern)
-export function getDatabase(): Database {
+export function getDatabase(): any {
   if (!db) {
     db = new Database(dbPath);
     // Enable foreign keys
