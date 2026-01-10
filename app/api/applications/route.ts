@@ -9,6 +9,7 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const status = searchParams.get('status');
     const search = searchParams.get('search');
+    const resumeId = searchParams.get('resume_id');
 
     let query = `
       SELECT 
@@ -31,8 +32,13 @@ export async function GET(request: NextRequest) {
     }
 
     if (search) {
-      query += ' AND (a.company LIKE ? OR a.role LIKE ?)';
-      params.push(`%${search}%`, `%${search}%`);
+      query += ' AND (a.company LIKE ? OR a.role LIKE ? OR r.original_filename LIKE ?)';
+      params.push(`%${search}%`, `%${search}%`, `%${search}%`);
+    }
+
+    if (resumeId) {
+      query += ' AND ar.resume_id = ?';
+      params.push(parseInt(resumeId));
     }
 
     query += ' ORDER BY a.application_date DESC, a.created_at DESC';

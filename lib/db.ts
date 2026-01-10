@@ -10,11 +10,14 @@ if (!fs.existsSync(dataDir)) {
   fs.mkdirSync(dataDir, { recursive: true });
 }
 
-let db: Database | null = null;
+// Note: We intentionally avoid using the Database type from better-sqlite3 here
+// to prevent TypeScript/Next.js build issues in some environments (e.g. Railway).
+// The runtime value is still a proper better-sqlite3 instance.
+let db: any | null = null;
 let initialized = false;
 
 // Initialize database schema
-function initDatabase(database: Database) {
+function initDatabase(database: any) {
   // Users table
   database.exec(`
     CREATE TABLE IF NOT EXISTS users (
